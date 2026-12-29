@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小家账本 · 家庭总览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1d1d1f;background:#f5f5f7;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;background:none;border:0;padding:6px;border-radius:12px;font-size:14px}button:hover{background:#00000007;color:#06c}svg{width:20px;height:20px;flex:none}header{background:#ffffffea;border-bottom:1px solid #e9e9ec;backdrop-filter:blur(18px);position:sticky;top:0;z-index:4}nav,main{width:min(1160px,92%);margin:auto}nav,.row,.flex{display:flex;align-items:center;gap:10px}nav{height:62px}nav b{font-size:20px;letter-spacing:-.8px}.logo,.badge{display:grid;place-items:center;background:#0071e3;color:white;border-radius:10px;width:33px;height:33px;flex:none}.grow{flex:1;min-width:0}.row{justify-content:space-between}main{padding:32px 0}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:21px;letter-spacing:-.6px}small,footer,.hint{font-size:14px;color:#6b6b73}section,article{background:#fff;border-radius:24px;box-shadow:0 3px 14px #00000004;padding:25px;min-width:0}section{margin-top:18px;text-align:center;padding:30px;background:linear-gradient(125deg,#fff 35%,#f3f8ff 76%,#e7efff)}.big{font-size:clamp(40px,5vw,68px);font-weight:650;letter-spacing:-.05em;line-height:1.18;overflow-wrap:anywhere;margin:2px 0 28px}.blue{color:#06c}.red{color:#c33928}.stats,.cards,.charts{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0 36px}.stats{grid-template-columns:repeat(4,1fr);gap:0;margin:0;padding-top:20px;border-top:1px solid #0001}.stats>*+div{border-left:1px solid #0001}.stats b{display:block;font-size:clamp(20px,2vw,28px);letter-spacing:-.04em;overflow-wrap:anywhere}.cards article{display:flex;flex-direction:column;min-height:306px;--c:#008865;--bg:#e6f8f1}.cards article:nth-child(2){--c:#ce591d;--bg:#fff1e7}.cards article:nth-child(3){--c:#0071e3;--bg:#e9f3ff}.badge{background:var(--bg);color:var(--c);width:38px;height:38px;border-radius:12px}.total{font-size:30px;font-weight:620;letter-spacing:-1px;margin:18px 0;overflow-wrap:anywhere}.total small{letter-spacing:0;font-weight:400}.entry{width:100%;border-radius:0;text-align:left;padding:14px 0;border-top:1px solid #ededf0;font-size:16px;overflow-wrap:anywhere}.entry small{display:block;margin-top:2px;font-size:13px}.entry b{font-weight:550}.entry svg{color:#92929b;width:15px}.right{text-align:right;max-width:53%}.add,.primary{background:#f1f6fd;color:#06c;border-radius:30px;padding:10px 16px;font-weight:500}.add{margin-top:14px}.add:hover,.primary{background:#0071e3;color:white}.primary:hover{background:#06c;color:white}.charts{grid-template-columns:2fr 3fr}.donut{width:49%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;margin:24px auto}.donut>div{width:74%;aspect-ratio:1;border-radius:50%;background:white;display:grid;place-content:center;text-align:center}.donut b{font-size:26px}.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.legend{margin:9px 0;font-size:14px}.bars{height:205px;display:flex;margin:24px 0 32px;gap:3px;background:repeating-linear-gradient(to top,#eee 0 1px,transparent 1px 25%)}.bars button{flex:1;position:relative;border-radius:6px;padding:0;align-items:flex-end;min-width:0}.bars button:hover,.selected{background:#f2f4f9}.bars span{width:58%;display:flex;flex-direction:column-reverse;overflow:hidden;border-radius:5px 5px 0 0}.bars small{position:absolute;top:102%;font-size:13px}.bars i{display:block}.note{padding:14px;background:#f5f5f7;border-radius:15px;font-size:14px;margin-top:16px}.hint{margin:14px 0}.wrap{flex-wrap:wrap}footer{text-align:center}dialog{width:min(430px,94vw);max-height:92dvh;border:none;border-radius:24px;color:inherit;padding:26px}dialog::backdrop{background:#11141a55;backdrop-filter:blur(6px)}label{display:block;margin-top:16px;font-size:14px}input,select{border-radius:12px;border:1px solid #d2d2d7;background:white;width:100%;padding:11px;margin-top:5px;font-size:16px}#range{width:auto;font-size:14px;padding:6px 8px}#err{margin:16px 0}.pill{background:#e6effe;color:#06c;padding:5px 12px;border-radius:18px}
+@media(max-width:960px){.cards{grid-template-columns:1fr}.cards article{min-height:0}.charts{grid-template-columns:1fr}.donut{width:175px}.total{margin:10px 0}.entry{padding:11px 0}}
+@media(max-width:650px){main{padding-top:20px}nav{height:54px;gap:5px}nav b{font-size:18px}h1{font-size:25px}section,article{padding:18px;border-radius:20px}.stats{grid-template-columns:1fr 1fr;row-gap:16px;padding-top:16px}.stats>div:nth-child(3){border:0}.big{margin-bottom:18px}.cards,.charts{gap:14px;margin:14px 0 26px}.total{font-size:26px}.bars small{font-size:11px}.bars{height:155px}.bars span{width:74%}.entry{font-size:15px}small,.pill{font-size:13px}.row{gap:6px}.hide{display:none}.legend{font-size:13px}}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards article:first-child{--c:#ce591d;--bg:#fff1e7}.cards article:last-child{--c:#0071e3;--bg:#e9f3ff}.incomeBtn{display:block;padding:0;min-width:0}.incomeBtn small{color:#06c}.incomeBtn svg{width:15px;height:15px;vertical-align:-2px;margin-left:4px}.switch{display:flex;background:#f1f1f4;padding:4px;border-radius:14px;margin-top:18px}.switch button{flex:1}.switch .on{background:white;color:#06c;box-shadow:0 1px 5px #0001;font-weight:600}.curve{width:100%;height:180px;display:block;touch-action:pan-y;cursor:crosshair}.scrub{padding:0;accent-color:#007aff;cursor:pointer;border:none}.read{margin:14px 0 8px}.read b{font-size:26px;letter-spacing:-.8px}.read small{display:block}.bottom{font-size:13px;color:#6b6b73}.plot{position:relative;margin-top:10px}.guide{position:absolute;left:0;top:0;font-size:12px;color:#636369;background:#fffd;pointer-events:none}.forecastHint{font-size:13px;line-height:1.65;color:#67676f;margin:12px 0 0}.stats>*{min-width:0}.note b{color:#06c;font-size:20px}.donut{width:min(215px,60%)}@media(max-width:760px){.cards{grid-template-columns:1fr}.curve{height:150px}.read b{font-size:22px}}@media(max-width:400px){#range{font-size:13px;padding:5px}h2{font-size:19px}}
+.big{margin-bottom:24px}
+.rule{font-size:14px;color:#68686e;line-height:1.6;margin:0 0 14px}.total{margin:12px 0 4px}.note{overflow-wrap:anywhere}.note .row{font-size:14px;gap:10px}.note .row+.row{margin-top:5px}.note small{font-size:13px}.entry b{font-weight:600}dialog{padding:22px}dialog label{margin-top:10px}dialog input,dialog select{padding:9px}
+</style>
+<header><nav><span class="logo" id="logo"></span><b>小家账本</b><div class="grow"></div><button id="eye"></button><button id="tools" onclick="settings()"></button></nav></header>
+<main><div class="row"><h1>家庭总览</h1><div class="flex"><button id="demo" onclick="settings()" class="pill">示例数据</button><small id="today"></small></div></div>
+<section id="overview"></section><div id="alert"></div><div class="cards" id="cards"></div>
+<h1>数据分析</h1><div class="charts"><article id="pie"></article><article><div class="row"><h2>未来资产预测</h2><select id="range" aria-label="预测时间" onchange="draw()"><option value="6">未来半年</option><option value="12" selected>未来一年</option><option value="36">未来三年</option><option value="120">未来十年</option><option value="360">未来三十年</option></select></div><div id="trend"></div></article></div>
+<footer>金额单位为人民币 · 仅保存在当前浏览器 <button class="blue" onclick="settings()">备份与设置</button></footer></main>
+<dialog id="modal"><form id="form"></form></dialog><input hidden type="file" id="file" accept=".json">
+<script>
+const $=id=>document.getElementById(id),now=new Date(),M=now.getFullYear()*12+now.getMonth(),date=m=>Math.floor(m/12)+'-'+String(m%12+1).padStart(2,'0'),cn=m=>Math.floor(m/12)+'年'+(m%12+1)+'月',key='homebudget_5',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const icons={eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',edit:'M4 16L17 3L21 7L8 20L3 21ZM14 6L18 10',gear:'M3 7H8M12 7H21M3 17H13M17 17H21M12 7a2 2 0 1 1-4 0a2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0a2 2 0 1 1 4 0',income:'M20 7H5Q2 7 3 4L17 2V7M3 5V19Q3 21 5 21H21V7M21 11H14V16H21',bill:'M5 21V3H19V21L15 18L12 21L9 18ZM9 8H15M9 12H14',plan:'M6 8Q8 5 15 6L19 4L18 9L22 11V16H19L17 21H14V19H9V21H6L5 17Q1 12 6 8M4 12Q1 12 2 9M15 11h.2M8 9h3',plane:'M3 11L11 9L16 4Q21 0 21 5L15 12L14 21L11 22L10 15L5 19L2 18L5 14Z',car:'M3 17V11L6 5H18L21 11V18H3ZM4 11H20M6 15H8M16 15H18M5 19V21M19 19V21',safe:'M12 2L21 6Q21 18 12 22Q3 18 3 6ZM8 12L11 15L16 9',home:'M2 11L12 3L22 11M5 9V21H19V9M10 21V14H14V21',cal:'M3 5H21V21H3ZM7 3V7M17 3V7M3 10H21'}
+function icon(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[k]}"/></svg>`}
+const modal=$('modal'),form=$('form')
+function save(){if(d.demo)d.demo=false;try{localStorage.setItem(key,JSON.stringify(d));local=true}catch{local=false}modal.close();render()}
+function pop(title,html,submit,extra=''){form.oninput=null;
+form.innerHTML=`<div class="row"><h2>${title}</h2><button type="button" onclick="modal.close()" aria-label="关闭" style="font-size:22px">×</button></div>${html}<p class="red" id="err"></p>${submit?'<div class="row">'+extra+'<button class="primary grow">保存</button></div>':''}`
+form.onsubmit=e=>{e.preventDefault();if(!submit)return;let err=submit(Object.fromEntries(new FormData(form)));if(err)$('err').textContent=err;else save()};if(!modal.open)modal.showModal()}
+const num=(title,name,val,min=0,max=9999999999)=>`<label>${title}<input type="number" name="${name}" step="0.01" min="${min}" max="${max}" required value="${val??''}" inputmode="decimal"></label>`
+function resetAll(){if(confirm('确定清空当前全部数据？如需保留请先导出备份。')){d={schema:5,cash:0,income:[],plan:[],bill:[]};save();cash()}}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='小家账本-'+date(M)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const names={income:'收入',bill:'固定支出',plan:'存钱计划'},colors=['#ff934f','#007aff','#36bc91'],keys=Object.keys(names)
+let d={demo:true,cash:100000,income:[{n:'家庭月收入',a:30000,p:1}],bill:[{n:'房贷',a:8270,p:1,end:M+271},{n:'日常生活',a:4500,p:1},{n:'幼儿园',a:1550,p:1,end:M+23}],plan:[{n:'车贷尾款',spend:true,a:150000,end:M+23},{n:'汽车保险',spend:true,a:7200,end:M+11,repeat:12},{n:'家庭旅行',spend:true,a:20000,end:M+5}]},hidden=false,local=true
+const money=x=>hidden?'••••':(x<-.00499?'−':'')+'¥'+Math.abs(x).toLocaleString('zh-CN',{maximumFractionDigits:2})
+const cents=x=>Math.round(100*(x||0))
+function split(o=d){
+let active=o.plan.filter(x=>x.end>=M&&x.a>0).map(x=>({x,goal:BigInt(cents(x.a))}))
+let total=active.reduce((s,p)=>s+p.goal,0n),shares=new Map()
+if(!total)return {shares}
+let cash=BigInt(cents(o.cash)),pool=cash<total?cash:total,remaining=pool
+for(let p of active){
+let value=pool*p.goal
+p.amount=value/total;p.tail=value%total;remaining-=p.amount}
+active.sort((a,b)=>a.tail===b.tail?0:a.tail>b.tail?-1:1)
+for(let p of active){
+if(remaining>0n){p.amount++;remaining--}
+shares.set(p.x,Number(p.amount)/100)}
+return {shares}}
+function normalize(o){
+let ok=a=>Number.isFinite(a)&&a>=0&&a<1e12,month=m=>Number.isInteger(m)&&m>0&&m<120000
+if(!ok(o.cash))throw Error('over')
+let v={cash:o.cash,demo:!!o.demo,income:[],bill:[],plan:[],schema:5}
+for(let k of keys){
+if(!Array.isArray(o[k])||o[k].length>5000)throw Error()
+for(let x of o[k]){
+if(typeof x.n!=='string'||x.n.length>30||!ok(x.a)||!x.a||x.end!=null&&!month(x.end))throw Error()
+let y={n:x.n,a:x.a,end:x.end??undefined},p=x.p??1
+if(![0,1,3,6,12].includes(p))throw Error()
+if(k==='income'){y.p=p||1;if(!p)y.a/=Math.max(1,(x.end??M)-M+1);v.income.push(y);continue}
+if(k==='bill'&&p===1){v.bill.push({...y,p:1});continue}
+y.spend=k==='bill'||x.spend===true
+if(o.schema===5){
+if(k!=='plan'||!month(y.end)||![0,1,3,6,12].includes(x.repeat??0))throw Error()
+y.repeat=x.repeat||0
+if(x.stop!=null){if(!month(x.stop))throw Error();y.stop=x.stop}
+}else if(k==='plan'&&'s' in x){y.spend=p===1}
+else if(p){
+if(k==='plan'&&p===1&&x.end!=null){y.a*=Math.max(1,x.end-M+1)}
+else{y.repeat=p;y.stop=x.end;y.end=Math.min(x.end??Infinity,month(x.until)?x.until:M+p-1)}
+}
+if(!month(y.end))throw Error()
+if(y.repeat&&y.end<M){
+let next=y.end+Math.ceil((M-y.end)/y.repeat)*y.repeat
+if(next<=(y.stop??Infinity))y.end=next;else y.repeat=0}
+v.plan.push(y)
+}}
+return v}
+d.schema=5
+try{let raw=localStorage.getItem(key)||localStorage.getItem('homebudget_2')||localStorage.getItem('homebudget_1');if(raw){d=normalize(JSON.parse(raw));localStorage.setItem(key,JSON.stringify(d))}hidden=localStorage.getItem(key+'hide')==='1'}catch{local=false}
+const left=x=>x.end==null?null:Math.max(0,x.end-M+1)
+function needed(x,shares){return left(x)?(cents(x.a)-cents(shares.get(x)))/100/left(x):0}
+function calc(i=0){
+let {shares}=split(),income=d.income.reduce((s,x)=>s+(x.end<M+i?0:x.a/x.p),0),bill=d.bill.reduce((s,x)=>s+(x.end<M+i?0:x.a),0)
+let plan=d.plan.reduce((s,x)=>s+(x.end>=M+i?needed(x,shares):x.repeat&&!(x.stop<M+i)?x.a/x.repeat:0),0),free=income-bill-plan
+return {income,bill,plan,free:Math.abs(free)<.005?0:free,shares}}
+function render(){
+let v=calc(),{shares}=v
+$('logo').innerHTML=icon('home');$('tools').innerHTML=icon('gear')+'设置';$('eye').innerHTML=icon('eye')+'<span class="hide">'+(hidden?'显示':'隐藏')+'金额</span>';$('eye').ariaLabel=hidden?'显示金额':'隐藏金额'
+$('demo').style.display=d.demo?'':'none';$('today').textContent=cn(M)
+$('overview').innerHTML=`<button onclick="cash()" style="font-size:17px">家庭总存款 <span class="blue">${icon('edit')}</span></button><div class="big">${money(d.cash)}</div><div class="stats">${['家庭月收入','每月固定支出','每月还需存',v.free<0?'每月缺口':'每月可自由支配'].map((t,i)=>`${i===0?'<button class="incomeBtn" aria-label="修改家庭月收入" onclick="incomeForm()">':'<div>'}<small>${t}${i===0?icon('edit'):''}</small><b class="${i===3?v.free<0?'red':'blue':''}">${money([v.income,v.bill,v.plan,Math.abs(v.free) ][i])}</b>${i===0?'</button>':'</div>'}`).join('')}</div>`
+$('alert').innerHTML=(local?'':'<p class="red">本地数据读取或保存失败，请检查备份。</p>')+(v.free<0?'<p class="red">每月预算超出收入 '+money(-v.free)+'，请调整计划。</p>':'')
+$('cards').innerHTML=['bill','plan'].map(k=>{
+let plan=k==='plan'
+return `<article><div class="flex"><div class="badge">${icon(k)}</div><h2>${names[k]}</h2></div><div class="total">${money(v[k])}<small> / 月</small></div><p class="rule">${plan?'按目标金额占比分配总存款，剩余部分按各自剩余月数均摊。':'每月从工资中直接扣除，不占用已有存款。'}</p><div class="grow">${d[k].map((x,i)=>{
+let share=shares.get(x)||0,active=left(x)!==0
+return `<button class="entry row" onclick="edit('${k}',${i})"><span class="grow"><b>${esc(x.n)}</b><small>${!active?'已结束':(left(x)==null?'长期':'剩 '+left(x)+' 个月')+(plan?' · '+(x.spend?'到期支付':'到期保留')+(x.repeat?' · 每 '+x.repeat+' 个月重复':''):'')}</small>${plan&&active?'<small class="blue">已分配 '+money(share)+(share>=x.a?' · 已存够':'')+'</small>':''}</span><span class="right"><b>${plan&&active?money(needed(x,shares)):money(x.a)}${active?' / 月':''}</b>${plan&&active?'<small>目标 '+money(x.a)+'</small>':''}</span>${icon('edit')}</button>`}).join('')||'<p class="hint">暂无'+names[k]+'</p>'}</div><button class="add" onclick="edit('${k}')">＋ 添加${names[k]}</button></article>`}).join('')
+let {income,bill,plan,free}=v,z=Math.max(income,bill+plan),a=bill/z*100,b=(bill+plan)/z*100
+$('pie').innerHTML=`<h2>每月资金分配</h2><div class="donut" style="background:${z?'conic-gradient('+colors[0]+' '+a+'%,'+colors[1]+' 0 '+b+'%,'+colors[2]+' 0)':'#eee'}"><div><small>计划储蓄率</small><b>${income?(plan/income*100).toFixed(1)+'%':'—'}</b></div></div>${['固定支出','存钱计划','自由支配'].map((t,i)=>`<div class="row legend"><span><i class="key" style="background:${colors[i]}"></i>${t}</span><b>${money([bill,plan,Math.max(0,free)][i])}</b></div>`).join('')}${free<0?'<small>预算超支，按支出和计划合计展示占比。</small>':''}`
+draw()}
+function incomeForm(){
+const current=+calc().income.toFixed(2)
+pop('家庭月收入',num('每月到手收入合计（元）','a',current)+'<p class="hint">把全家的月收入加在一起填写。修改后按固定月收入预测。</p>',f=>{if(+f.a!==current)d.income=+f.a?[{n:'家庭收入',a:+f.a,p:1}]:[]})}
+function forecast(n){
+let v=[d.cash]
+for(let j=0;j<n;j++){
+let income=d.income.reduce((s,x)=>s+(x.end<M+j?0:x.a/x.p),0)
+let costs=d.bill.reduce((s,x)=>s+(x.end<M+j?0:x.a),0)
+let used=d.plan.reduce((s,x)=>s+(x.spend&&(x.end===M+j||(x.repeat&&M+j>x.end&&(M+j-x.end)%x.repeat===0&&!(x.stop<M+j)))?x.a:0),0)
+v.push(v[j]+income-costs-used)}
+return v}
+function draw(){
+let n=+$('range').value,v=forecast(n),lo=Math.min(...v),hi=Math.max(...v),X=i=>i*900/n,Y=a=>hi===lo?100:171-(a-lo)*144/(hi-lo),points=v.map((a,i)=>X(i)+','+Y(a)).join(' ')
+$('trend').innerHTML=`<div id="readout" class="read row wrap"></div><div class="plot"><svg class="curve" id="curve" viewBox="0 0 900 190" preserveAspectRatio="none" role="img" aria-label="家庭存款余额预测"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#007aff" stop-opacity=".19"/><stop offset="1" stop-color="#007aff" stop-opacity=".015"/></linearGradient></defs>${[27,75,123,171].map(y=>`<path d="M0 ${y}h900" stroke="#e8eaef" stroke-dasharray="5 5"/>`).join('')}${lo<0&&hi>0?`<path d="M0 ${Y(0)}h900" stroke="#d95848"/>`:''}<polygon points="0,190 ${points} 900,190" fill="url(#area)"/><polyline points="${points}" stroke="#007aff" fill="none" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path id="hair" stroke="#6faefb" stroke-width="2" stroke-dasharray="4 4"/></svg><div class="guide">${money(hi)}</div><span id="dot" style="position:absolute;transform:translate(-50%,-50%);border:2px solid white;width:13px;height:13px;border-radius:50%;background:#007aff;box-shadow:0 1px 6px #0066cc55;pointer-events:none"></span></div><input aria-label="查看各月预计存款" id="scrub" type="range" class="scrub" min="0" max="${n}" value="${n}"><div class="row bottom"><span>当前</span><span>${date(M+Math.floor(n/2)-1)}</span><span>${date(M+n-1)}</span></div><p class="forecastHint">拖动查看每月余额。从当前存款起算，含本月完整收支，假设余钱全部存下。固定支出按月扣除，计划分配不扣款，选择「到期支付」的计划在到期月按全额扣除。</p>`
+function pick(i){
+$('scrub').value=i
+$('readout').innerHTML=`<div><small>${i?cn(M+i-1)+'底预计存款':'当前存款'}</small><b class="${v[i]<0?'red':''}">${money(v[i])}</b></div><div class="right"><small>较当前${v[i]>=d.cash?'增加':'减少'}</small>${money(Math.abs(v[i]-d.cash))}</div>`
+$('hair').setAttribute('d','M'+X(i)+' 0V190')
+$('dot').style.left=i/n*100+'%';$('dot').style.top=Y(v[i])/190*100+'%'}
+$('scrub').oninput=e=>pick(+e.target.value)
+$('curve').onpointermove=$('curve').onpointerdown=e=>{let r=$('curve').getBoundingClientRect();pick(Math.max(0,Math.min(n,Math.round(n*(e.clientX-r.left)/r.width))))}
+pick(n)}
+function cash(){pop('家庭总存款',num('当前总存款（元）','cash',d.cash),f=>{d.cash=+f.cash})}
+function edit(k,i=-1){
+let x=d[k][i]||{},plan=k==='plan'
+pop((i<0?'添加':'编辑')+names[k],`<label>名称<input name="n" required maxlength="30" value="${esc(x.n||'')}" placeholder="${plan?'例如 车贷尾款、汽车保险':'例如 房贷、生活费'}"></label>${num(plan?'目标总金额（元）':'每月转出金额（元）','a',x.a,.01)}<label>剩余月数（含本月）<input type="number" name="count" min="1" max="1200" step="1" inputmode="numeric" ${plan?'required':''} placeholder="${plan?'例如 24 个月':'长期请留空'}" value="${left(x)||''}"></label>${plan?`<label>到期处理<select name="use"><option value="pay">到期支付，从存款扣除</option><option value="keep" ${x.spend===false?'selected':''}>保留在存款中</option></select></label><label>重复周期<select name="repeat">${[0,3,6,12,1].map((p,j)=>`<option value="${p}" ${x.repeat===p?'selected':''}>${['不重复','每季度','每半年','每年（如车险）','每月'][j]}</option>`).join('')}</select></label>`:''}<div id="estimate" class="note"></div>`,f=>{
+if(!f.n.trim())return '请填写名称'
+let y=build(f)
+if(plan&&!y.end)return '请填写剩余月数'
+if(i<0)d[k].push(y);else d[k][i]=y
+},i>=0?'<button id="remove" type="button" class="red">删除项目</button>':'')
+function build(f){
+let y={n:f.n.trim(),a:+f.a}
+if(+f.count)y.end=M+Number(f.count)-1
+if(plan){y.repeat=+f.repeat||0;y.spend=f.use==='pay';if(x.stop&&y.end===x.end&&y.repeat===x.repeat)y.stop=x.stop}
+else y.p=1
+return y}
+form.oninput=()=>{
+let y=build(Object.fromEntries(new FormData(form)))
+if(!(y.a>0)||plan&&!left(y)){$('estimate').textContent=plan?'输入总金额和月数，查看按比例分配的结果。':'只从每月工资扣除，不分配现有存款。';return}
+if(!plan){$('estimate').innerHTML=`扣除所有固定支出后，每月剩余<br><b>${money(calc().income-calc().bill+(left(x)?x.a||0:0)-y.a)}</b><br><small>不占用现有存款，尚未扣除存钱计划。</small>`;return}
+let plans=d.plan.slice();if(i<0)plans.push(y);else plans[i]=y
+let {shares}=split({...d,plan:plans}),r=shares.get(y)||0,tot=plans.reduce((s,p)=>s+needed(p,shares),0)
+$('estimate').innerHTML=`<div class="row"><span>自动分配存款</span><strong>${money(r)}</strong></div><div class="row"><span>每月还需存</span><b>${money(needed(y,shares))}</b></div><small>（${money(y.a)} − ${money(r)}）÷ ${left(y)} 个月</small><div class="row"><span>所有计划每月合计</span><strong>${money(tot)}</strong></div><small>保存后按各项目标金额占比自动分配存款。</small>`}
+form.oninput()
+if(i>=0)$('remove').onclick=()=>{if(confirm(plan?'删除后，存款将按目标占比重新分配。确认删除？':'确认删除这笔固定支出？')){d[k].splice(i,1);save()}}}
+function settings(){pop('账本设置',`<p class="hint">数据保存在当前浏览器。换设备或清理缓存前请导出备份，备份文件包含明文金额。</p><button type="button" class="entry" onclick="cash()">修改家庭总存款</button><button type="button" class="entry" onclick="backup()">导出备份</button><button type="button" class="entry" onclick="$('file').click()">导入备份</button><button type="button" class="entry red" onclick="resetAll()">${d.demo?'清空示例，开始使用':'清空账本'}</button>`)}
+$('file').onchange=async e=>{try{let o=normalize(JSON.parse(await e.target.files[0].text()));if(confirm('用备份替换当前账本？存款将按目标金额占比自动分配，非月付支出将归入存钱计划。')){d=o;save()}}catch(e){$('err').textContent=e.message==='over'?'请核对备份中的总存款。':'无法读取，请选择账本导出的 JSON 文件。'}e.target.value=''}
+$('eye').onclick=()=>{hidden=!hidden;try{localStorage.setItem(key+'hide',hidden?'1':'0')}catch{}render()}
+render()
+</script></html>
+
+
